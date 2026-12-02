@@ -1,17 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html
+  lang="en"
+  data-lang="en"
+  data-title-en="404 Page Not Found — Independent OU Student Privacy Self-Check"
+  data-title-vi="404 Không tìm thấy trang — Tự kiểm tra Quyền riêng tư Sinh viên OU"
+>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.allorigins.win https://api.codetabs.com https://r.jina.ai; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="description" content="404 Page Not Found — OU Student ID &amp; Name Exposure Self-Check Tool." />
-  <title>404 Page Not Found — OU Student Privacy Self-Check</title>
+  <meta name="theme-color" content="#020813" />
+  <meta name="description" content="404 Page Not Found — Independent OU Student Privacy Self-Check Tool." />
+  <title>404 Page Not Found — Independent OU Student Privacy Self-Check</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./modules/fluid-backdrop.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
+  <div class="fluid-stage" aria-hidden="true">
+    <div class="fluid-fallback-mesh"></div>
+    <canvas id="fluid-canvas" class="fluid-canvas"></canvas>
+    <div class="fluid-scrim"></div>
+  </div>
+
   <a class="skip-link" href="#main-content">
     <span data-i18n="en">Skip to main content</span>
     <span data-i18n="vi" lang="vi" hidden>Chuyển đến nội dung chính</span>
@@ -19,58 +32,93 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-group">
-        <span class="ou-mark" aria-hidden="true">OU</span>
-        <div class="brand-titles">
-          <span class="brand-name" data-i18n="en">Ho Chi Minh City Open University</span>
-          <span class="brand-name" data-i18n="vi" lang="vi" hidden>Trường Đại học Mở Thành phố Hồ Chí Minh</span>
-          <span class="brand-sub" data-i18n="en">Student Credentials Exposure Self-Check Instrument</span>
-          <span class="brand-sub" data-i18n="vi" lang="vi" hidden>Công cụ Tự kiểm tra Rò rỉ Dữ liệu Sinh viên</span>
-        </div>
-      </div>
+      <a class="brand-group" href="./index.html">
+        <span class="project-mark" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 24 24" focusable="false">
+            <path d="M12 3l7 3v5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z" />
+            <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
+          </svg>
+        </span>
+        <span class="brand-titles">
+          <span class="brand-name" data-i18n="en">OU Student Privacy Self-Check</span>
+          <span class="brand-name" data-i18n="vi" lang="vi" hidden>Tự kiểm tra Quyền riêng tư Sinh viên (OU)</span>
+          <span class="brand-sub" data-i18n="en">Independent Student Project — Not an official HCMOU service</span>
+          <span class="brand-sub" data-i18n="vi" lang="vi" hidden>Dự án sinh viên độc lập — Không phải dịch vụ chính thức của ĐH Mở TP.HCM</span>
+        </span>
+      </a>
 
       <div class="header-controls">
-        <nav class="site-nav" aria-label="Primary navigation">
+        <nav class="site-nav" aria-label="Primary navigation" data-aria-en="Primary navigation" data-aria-vi="Điều hướng chính">
           <a class="nav-link" href="./index.html">
             <span data-i18n="en">Self-Check</span>
             <span data-i18n="vi" lang="vi" hidden>Tự kiểm tra</span>
           </a>
           <a class="nav-link" href="./disclaimer.html">
-            <span data-i18n="en">Legal Disclaimer</span>
-            <span data-i18n="vi" lang="vi" hidden>Miễn trừ trách nhiệm</span>
+            <span data-i18n="en">Privacy &amp; Disclaimer</span>
+            <span data-i18n="vi" lang="vi" hidden>Quyền riêng tư &amp; Miễn trừ</span>
           </a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language selection">
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">VI</button>
+        <div class="utility-controls">
+          <div class="lang-switch" role="group" aria-label="Language selection" data-aria-en="Language selection" data-aria-vi="Chọn ngôn ngữ">
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">VI</button>
+          </div>
+
+          <button
+            type="button"
+            id="motion-toggle-btn"
+            class="motion-toggle-btn"
+            aria-pressed="false"
+            aria-label="Pause ambient fluid background"
+            title="Pause ambient fluid background"
+            data-aria-playing-en="Pause ambient fluid background"
+            data-aria-paused-en="Resume ambient fluid background"
+            data-aria-playing-vi="Tạm dừng nền chất lỏng"
+            data-aria-paused-vi="Tiếp tục nền chất lỏng"
+          >
+            <svg data-motion-icon="pause" class="motion-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <line x1="9" y1="6" x2="9" y2="18" />
+              <line x1="15" y1="6" x2="15" y2="18" />
+            </svg>
+            <svg data-motion-icon="play" class="motion-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+              <polygon points="8,6 19,12 8,18" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="main-content">
-    <div class="container content-column">
-      <section class="masthead-section" aria-labelledby="not-found-title">
-        <h1 id="not-found-title" class="page-title">
-          <span data-i18n="en">404 — Page Not Found</span>
-          <span data-i18n="vi" lang="vi" hidden>404 — Không tìm thấy trang yêu cầu</span>
-        </h1>
-        <p class="lead-copy" data-i18n="en">
-          The page you requested does not exist in this project directory. Use the navigation links below to return to the Student ID &amp; Name Exposure Self-Check Tool or view the Legal Disclaimer.
-        </p>
-        <p class="lead-copy" data-i18n="vi" lang="vi" hidden>
-          Trang bạn yêu cầu không tồn tại trong thư mục dự án này. Vui lòng sử dụng các liên kết bên dưới để quay lại Công cụ Tự kiểm tra hoặc xem Tuyên bố Miễn trừ Trách nhiệm.
-        </p>
-        <div class="back-action-row">
-          <a class="btn btn-primary" href="./index.html">
-            <span data-i18n="en">Go to Exposure Self-Check Tool</span>
-            <span data-i18n="vi" lang="vi" hidden>Đến Công cụ Tự kiểm tra</span>
-          </a>
-          <a class="btn btn-secondary" href="./disclaimer.html">
-            <span data-i18n="en">Read Legal Disclaimer</span>
-            <span data-i18n="vi" lang="vi" hidden>Xem Miễn trừ trách nhiệm</span>
-          </a>
+    <div class="container">
+      <section class="hero-band hero-band-compact" aria-labelledby="not-found-title">
+        <div class="editorial-band">
+          <div class="editorial-rail" aria-hidden="true">
+            <span class="rail-index">/ 404</span>
+          </div>
+          <div class="editorial-body hero-main">
+            <h1 id="not-found-title" class="page-title">
+              <span data-i18n="en">404 — Page Not Found</span>
+              <span data-i18n="vi" lang="vi" hidden>404 — Không tìm thấy trang yêu cầu</span>
+            </h1>
+            <p class="lead-copy" data-i18n="en">
+              The page you requested does not exist inside this subproject directory. (Note: site-wide GitHub Pages 404 responses are served from the repository root <code>/404.html</code>.) Use the links below to return to the self-check tool or privacy notice.
+            </p>
+            <p class="lead-copy" data-i18n="vi" lang="vi" hidden>
+              Trang bạn yêu cầu không tồn tại trong thư mục dự án con này. (Lưu ý: trang 404 toàn trang của GitHub Pages được phục vụ từ tệp <code>/404.html</code> ở thư mục gốc.) Vui lòng chọn liên kết bên dưới để quay lại công cụ hoặc xem thông báo quyền riêng tư.
+            </p>
+            <div class="back-action-row">
+              <a class="btn btn-primary" href="./index.html">
+                <span data-i18n="en">Go to Self-Check Tool</span>
+                <span data-i18n="vi" lang="vi" hidden>Đến Công cụ Tự kiểm tra</span>
+              </a>
+              <a class="btn btn-secondary" href="./disclaimer.html">
+                <span data-i18n="en">Read Privacy &amp; Disclaimer</span>
+                <span data-i18n="vi" lang="vi" hidden>Xem Quyền riêng tư &amp; Miễn trừ</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -84,18 +132,18 @@
           <span data-i18n="vi" lang="vi" hidden>Dự án học thuật độc lập của sinh viên — Không trực thuộc hay đại diện chính thức cho Trường Đại học Mở TP.HCM (HCMOU).</span>
         </p>
         <p class="footer-secondary">
-          <span data-i18n="en">Provided "AS IS" without warranty. Zero user input or results are stored, logged, or tracked.</span>
-          <span data-i18n="vi" lang="vi" hidden>Cung cấp "NGUYÊN TRẠNG" ("AS IS") không kèm bảo đảm. Không lưu trữ, ghi nhật ký hay theo dõi dữ liệu người dùng.</span>
+          <span data-i18n="en">Provided "AS IS" without warranty. Zero user inputs or results are stored in this browser app.</span>
+          <span data-i18n="vi" lang="vi" hidden>Cung cấp "NGUYÊN TRẠNG" ("AS IS") không kèm bảo đảm. Ứng dụng không lưu trữ dữ liệu hay kết quả trên trình duyệt.</span>
         </p>
       </div>
-      <nav class="footer-nav" aria-label="Footer navigation">
+      <nav class="footer-nav" aria-label="Footer navigation" data-aria-en="Footer navigation" data-aria-vi="Điều hướng chân trang">
         <a class="footer-link" href="./index.html">
           <span data-i18n="en">Self-Check Tool</span>
           <span data-i18n="vi" lang="vi" hidden>Công cụ Tự kiểm tra</span>
         </a>
         <a class="footer-link" href="./disclaimer.html">
-          <span data-i18n="en">Legal Disclaimer &amp; Privacy</span>
-          <span data-i18n="vi" lang="vi" hidden>Miễn trừ trách nhiệm &amp; Quyền riêng tư</span>
+          <span data-i18n="en">Privacy &amp; Legal Disclaimer</span>
+          <span data-i18n="vi" lang="vi" hidden>Quyền riêng tư &amp; Miễn trừ</span>
         </a>
       </nav>
     </div>
