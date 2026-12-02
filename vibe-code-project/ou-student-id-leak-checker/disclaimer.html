@@ -1,17 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html
+  lang="en"
+  data-lang="en"
+  data-title-en="Privacy Notice &amp; Legal Disclaimer — Independent OU Student Privacy Self-Check"
+  data-title-vi="Quyền riêng tư &amp; Miễn trừ Trách nhiệm — Tự kiểm tra Quyền riêng tư Sinh viên OU"
+>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.allorigins.win https://api.codetabs.com https://r.jina.ai; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="description" content="Legal Disclaimer, Privacy Notice, and Terms of Use for the OU Student ID &amp; Name Exposure Self-Check Tool." />
-  <title>Legal Disclaimer &amp; Privacy Notice — OU Student Exposure Self-Check</title>
+  <meta name="theme-color" content="#020813" />
+  <meta name="description" content="Privacy Notice, External Data Flow Disclosure, Legal Disclaimer, and Terms of Use for the Independent OU Student Privacy Self-Check Tool." />
+  <title>Privacy Notice &amp; Legal Disclaimer — Independent OU Student Privacy Self-Check</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./modules/fluid-backdrop.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
+  <div class="fluid-stage" aria-hidden="true">
+    <div class="fluid-fallback-mesh"></div>
+    <canvas id="fluid-canvas" class="fluid-canvas"></canvas>
+    <div class="fluid-scrim"></div>
+  </div>
+
   <a class="skip-link" href="#main-content">
     <span data-i18n="en">Skip to main content</span>
     <span data-i18n="vi" lang="vi" hidden>Chuyển đến nội dung chính</span>
@@ -19,173 +32,217 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-group">
-        <span class="ou-mark" aria-hidden="true">OU</span>
-        <div class="brand-titles">
-          <span class="brand-name" data-i18n="en">Ho Chi Minh City Open University</span>
-          <span class="brand-name" data-i18n="vi" lang="vi" hidden>Trường Đại học Mở Thành phố Hồ Chí Minh</span>
-          <span class="brand-sub" data-i18n="en">Student Credentials Exposure Self-Check Instrument</span>
-          <span class="brand-sub" data-i18n="vi" lang="vi" hidden>Công cụ Tự kiểm tra Rò rỉ Dữ liệu Sinh viên</span>
-        </div>
-      </div>
+      <a class="brand-group" href="./index.html">
+        <span class="project-mark" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 24 24" focusable="false">
+            <path d="M12 3l7 3v5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z" />
+            <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
+          </svg>
+        </span>
+        <span class="brand-titles">
+          <span class="brand-name" data-i18n="en">OU Student Privacy Self-Check</span>
+          <span class="brand-name" data-i18n="vi" lang="vi" hidden>Tự kiểm tra Quyền riêng tư Sinh viên (OU)</span>
+          <span class="brand-sub" data-i18n="en">Independent Student Project — Not an official HCMOU service</span>
+          <span data-i18n="vi" class="brand-sub" lang="vi" hidden>Dự án sinh viên độc lập — Không phải dịch vụ chính thức của ĐH Mở TP.HCM</span>
+        </span>
+      </a>
 
       <div class="header-controls">
-        <nav class="site-nav" aria-label="Primary navigation">
+        <nav class="site-nav" aria-label="Primary navigation" data-aria-en="Primary navigation" data-aria-vi="Điều hướng chính">
           <a class="nav-link" href="./index.html">
             <span data-i18n="en">Self-Check</span>
             <span data-i18n="vi" lang="vi" hidden>Tự kiểm tra</span>
           </a>
           <a class="nav-link nav-link-active" href="./disclaimer.html" aria-current="page">
-            <span data-i18n="en">Legal Disclaimer</span>
-            <span data-i18n="vi" lang="vi" hidden>Miễn trừ trách nhiệm</span>
+            <span data-i18n="en">Privacy &amp; Disclaimer</span>
+            <span data-i18n="vi" lang="vi" hidden>Quyền riêng tư &amp; Miễn trừ</span>
           </a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language selection">
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">VI</button>
+        <div class="utility-controls">
+          <div class="lang-switch" role="group" aria-label="Language selection" data-aria-en="Language selection" data-aria-vi="Chọn ngôn ngữ">
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">VI</button>
+          </div>
+
+          <button
+            type="button"
+            id="motion-toggle-btn"
+            class="motion-toggle-btn"
+            aria-pressed="false"
+            aria-label="Pause ambient fluid background"
+            title="Pause ambient fluid background"
+            data-aria-playing-en="Pause ambient fluid background"
+            data-aria-paused-en="Resume ambient fluid background"
+            data-aria-playing-vi="Tạm dừng nền chất lỏng"
+            data-aria-paused-vi="Tiếp tục nền chất lỏng"
+          >
+            <svg data-motion-icon="pause" class="motion-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <line x1="9" y1="6" x2="9" y2="18" />
+              <line x1="15" y1="6" x2="15" y2="18" />
+            </svg>
+            <svg data-motion-icon="play" class="motion-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+              <polygon points="8,6 19,12 8,18" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="main-content">
-    <div class="container content-column">
-      <section class="masthead-section" aria-labelledby="disclaimer-title">
-        <h1 id="disclaimer-title" class="page-title">
-          <span data-i18n="en">Legal Disclaimer, Privacy Notice &amp; Terms of Use</span>
-          <span data-i18n="vi" lang="vi" hidden>Tuyên bố Miễn trừ Trách nhiệm Pháp lý, Quyền riêng tư &amp; Điều khoản Sử dụng</span>
-        </h1>
-        <p class="lead-copy" data-i18n="en">
-          Please read this disclaimer carefully before using the <strong>"Are your student ID and name exposed anywhere?"</strong> self-check tool. By using this web page, you acknowledge and agree to every condition stated below.
-        </p>
-        <p class="lead-copy" data-i18n="vi" lang="vi" hidden>
-          Vui lòng đọc kỹ bản tuyên bố miễn trừ trách nhiệm này trước khi sử dụng công cụ tự kiểm tra <strong>"Mã số sinh viên và họ tên của bạn có bị lộ ở đâu không?"</strong>. Việc sử dụng trang web này đồng nghĩa với việc bạn đã hiểu và đồng ý với toàn bộ các điều khoản dưới đây.
-        </p>
+    <div class="container">
+      <section class="hero-band hero-band-compact" aria-labelledby="disclaimer-title">
+        <div class="editorial-band">
+          <div class="editorial-rail" aria-hidden="true">
+            <span class="rail-index">/ 01</span>
+          </div>
+          <div class="editorial-body hero-main">
+            <h1 id="disclaimer-title" class="page-title">
+              <span data-i18n="en">Privacy Notice, Data Flow &amp; Legal Disclaimer</span>
+              <span data-i18n="vi" lang="vi" hidden>Thông báo Quyền riêng tư, Luồng Dữ liệu &amp; Miễn trừ Trách nhiệm</span>
+            </h1>
+            <p class="lead-copy" data-i18n="en">
+              Please read this notice carefully before using the <strong>"Are your student ID and name exposed anywhere?"</strong> self-check tool. By using this web page, you acknowledge and agree to the conditions below.
+            </p>
+            <p class="lead-copy" data-i18n="vi" lang="vi" hidden>
+              Vui lòng đọc kỹ thông báo này trước khi sử dụng công cụ tự kiểm tra <strong>"Mã số sinh viên và họ tên của bạn có bị lộ ở đâu không?"</strong>. Việc sử dụng trang web này đồng nghĩa với việc bạn đã hiểu và đồng ý với toàn bộ các điều khoản dưới đây.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <div class="legal-ledger">
-        <section class="legal-row" aria-labelledby="clause-1">
-          <h2 id="clause-1" class="clause-heading">
-            <span class="clause-num">01</span>
-            <span data-i18n="en">Non-Affiliation with Ho Chi Minh City Open University (OU)</span>
-            <span data-i18n="vi" lang="vi" hidden>Tuyên bố Không liên kết Chính thức với Trường Đại học Mở TP.HCM</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            This tool is an independent, student-created open-source educational project. It is <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to Ho Chi Minh City Open University (HCMOU / <code>ou.edu.vn</code>) or any of its faculties or administrative departments. References to the university name and signature blue brand color (<code>#005BAC</code> / <code>#1956B3</code>) are strictly for contextual identification for students performing self-checks.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Công cụ này là một dự án học thuật mã nguồn mở độc lập do sinh viên thực hiện. Công cụ <strong>không</strong> trực thuộc, <strong>không</strong> đại diện, <strong>không</strong> được tài trợ hay phê duyệt chính thức bởi Trường Đại học Mở Thành phố Hồ Chí Minh (HCMOU / <code>ou.edu.vn</code>) hoặc bất kỳ khoa/phòng ban nào của nhà trường. Việc tham chiếu tên trường và màu xanh nhận diện (<code>#005BAC</code> / <code>#1956B3</code>) chỉ nhằm mục đích định hướng ngữ cảnh hỗ trợ sinh viên tự kiểm tra.
-          </p>
-        </section>
+      <section class="editorial-section editorial-section-last" aria-label="Privacy and legal clauses">
+        <div class="editorial-band">
+          <div class="editorial-rail" aria-hidden="true">
+            <span class="rail-index">/ 02</span>
+          </div>
+          <div class="editorial-body">
+            <div class="legal-ledger">
+              <section class="legal-row" aria-labelledby="clause-1">
+                <h2 id="clause-1" class="clause-heading">
+                  <span class="clause-num">01</span>
+                  <span data-i18n="en">Non-Affiliation with Ho Chi Minh City Open University (HCMOU)</span>
+                  <span data-i18n="vi" lang="vi" hidden>Tuyên bố Không liên kết Chính thức với Trường Đại học Mở TP.HCM</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  This tool is an independent, student-created open-source educational project. It is <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to Ho Chi Minh City Open University (HCMOU / <code>ou.edu.vn</code>) or any of its faculties or administrative offices. Any blue accent palette (<code>#005BAC</code> / <code>#1956B3</code>) is used strictly as a restrained visual context cue for OU students.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Công cụ này là một dự án học thuật mã nguồn mở độc lập do sinh viên thực hiện. Công cụ <strong>không</strong> trực thuộc, <strong>không</strong> đại diện, <strong>không</strong> được tài trợ hay phê duyệt chính thức bởi Trường Đại học Mở Thành phố Hồ Chí Minh (HCMOU / <code>ou.edu.vn</code>) hoặc bất kỳ khoa/phòng ban nào của nhà trường.
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-2">
-          <h2 id="clause-2" class="clause-heading">
-            <span class="clause-num">02</span>
-            <span data-i18n="en">Informational &amp; Educational Self-Check Purpose Only</span>
-            <span data-i18n="vi" lang="vi" hidden>Mục đích Thông tin, Giáo dục và Tự kiểm tra Thông tin Cá nhân</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            This tool is provided strictly for informational, cybersecurity-awareness, and educational <strong>self-check</strong> purposes (<strong>"check your own information"</strong>). Using this tool for bulk harvesting, unauthorized profiling, scraping, doxxing, or infringing upon another individual's privacy is strictly prohibited and contrary to its intended design.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Công cụ chỉ dành riêng cho mục đích thông tin, nâng cao nhận thức an toàn thông tin và hỗ trợ sinh viên <strong>tự kiểm tra thông tin cá nhân của chính mình</strong>. Nghiêm cấm việc sử dụng công cụ này để tra cứu hàng loạt, thu thập dữ liệu trái phép (scraping/doxxing) hoặc xâm phạm quyền riêng tư của bất kỳ cá nhân nào khác.
-          </p>
-        </section>
+              <section class="legal-row" aria-labelledby="clause-2">
+                <h2 id="clause-2" class="clause-heading">
+                  <span class="clause-num">02</span>
+                  <span data-i18n="en">Informational &amp; Educational Self-Check Purpose Only</span>
+                  <span data-i18n="vi" lang="vi" hidden>Mục đích Thông tin, Giáo dục và Tự kiểm tra Thông tin Cá nhân</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  This tool is provided strictly for informational, cybersecurity-awareness, and educational <strong>self-check</strong> purposes (checking your own personal data). Using this tool for bulk harvesting, unauthorized profiling, scraping, doxxing, or searching another person's personal information is strictly contrary to its intended use.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Công cụ chỉ dành riêng cho mục đích thông tin, nâng cao nhận thức an toàn thông tin và hỗ trợ sinh viên <strong>tự kiểm tra thông tin cá nhân của chính mình</strong>. Nghiêm cấm việc sử dụng công cụ này để tra cứu hàng loạt, thu thập dữ liệu trái phép hoặc xâm phạm quyền riêng tư của bất kỳ cá nhân nào khác.
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-3">
-          <h2 id="clause-3" class="clause-heading">
-            <span class="clause-num">03</span>
-            <span data-i18n="en">Provided "AS IS" Without Warranty of Any Kind</span>
-            <span data-i18n="vi" lang="vi" hidden>Cung cấp "NGUYÊN TRẠNG" ("AS IS") Không kèm Bảo đảm</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            This software and its outputs are provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> under the MIT License, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, accuracy, completeness, reliability, continuous availability, or fitness for a particular purpose. In no event shall the authors or repository contributors be liable for any claim, damages, or other liability arising from the use of this tool.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Phần mềm và kết quả tra cứu được cung cấp trên cơ sở <strong>"NGUYÊN TRẠNG" ("AS IS")</strong> theo Giấy phép MIT, không kèm theo bất kỳ bảo đảm nào, dù rõ ràng hay ngụ ý, bao gồm nhưng không giới hạn ở bảo đảm về tính chính xác, độ tin cậy, tính khả dụng liên tục hoặc sự phù hợp cho một mục đích cụ thể. Trong mọi trường hợp, tác giả và những người đóng góp mã nguồn không chịu trách nhiệm pháp lý đối với bất kỳ khiếu nại hay thiệt hại nào phát sinh từ việc sử dụng công cụ này.
-          </p>
-        </section>
+              <section class="legal-row" aria-labelledby="clause-3">
+                <h2 id="clause-3" class="clause-heading">
+                  <span class="clause-num">03</span>
+                  <span data-i18n="en">Provided "AS IS" Without Warranty of Any Kind</span>
+                  <span data-i18n="vi" lang="vi" hidden>Cung cấp "NGUYÊN TRẠNG" ("AS IS") Không kèm Bảo đảm</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  This software and its outputs are provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> under the MIT License, without warranty of any kind, express or implied, including merchantability, accuracy, completeness, reliability, continuous availability, or fitness for a particular purpose.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Phần mềm và kết quả tra cứu được cung cấp trên cơ sở <strong>"NGUYÊN TRẠNG" ("AS IS")</strong> theo Giấy phép MIT, không kèm theo bất kỳ bảo đảm nào, dù rõ ràng hay ngụ ý, bao gồm tính chính xác, độ tin cậy, tính khả dụng liên tục hoặc sự phù hợp cho một mục đích cụ thể.
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-4">
-          <h2 id="clause-4" class="clause-heading">
-            <span class="clause-num">04</span>
-            <span data-i18n="en">Accuracy Limitations &amp; Mandatory "Absence of Results" Warning</span>
-            <span data-i18n="vi" lang="vi" hidden>Giới hạn Độ chính xác &amp; Cảnh báo Bắt buộc Khi Không có Kết quả</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            Search results depend on third-party public search indices and public CORS proxy gateways at the exact moment of your query; consequently, results may be incomplete, delayed, rate-limited, or inaccurate (including false positives or false negatives). Crucially: <strong>"absence of results does not prove your data is not exposed"</strong>. A zero-result outcome only means the automated client-side query did not locate a matching indexed entry across the reachable public gateways at this moment.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Kết quả tìm kiếm phụ thuộc vào chỉ mục công khai của các máy chủ bên thứ ba và các cổng proxy CORS công cộng tại thời điểm truy vấn; do đó kết quả có thể bị trễ, bị giới hạn tần suất (rate-limited), chưa đầy đủ hoặc có sai sót (bao gồm cả dương tính giả hoặc âm tính giả). Đặc biệt lưu ý: <strong>Việc không tìm thấy kết quả không chứng minh rằng dữ liệu của bạn chưa từng bị lộ</strong> (<em>"absence of results does not prove your data is not exposed"</em>).
-          </p>
-        </section>
+              <section class="legal-row" aria-labelledby="clause-4">
+                <h2 id="clause-4" class="clause-heading">
+                  <span class="clause-num">04</span>
+                  <span data-i18n="en">Evidence Limits &amp; Mandatory "Absence of Results" Warning</span>
+                  <span data-i18n="vi" lang="vi" hidden>Giới hạn Bằng chứng &amp; Cảnh báo Khi Không có Kết quả</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  Automated results depend on third-party search indices and public gateways at query time and may be blocked, incomplete, delayed, or unparseable. Even a <code>POTENTIAL MATCH</code> only means both tokens appeared in the same public page or document — they may belong to separate records unless you verify the source link directly. Conversely: <strong>"absence of results does not prove your data is not exposed"</strong>.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Kết quả tự động phụ thuộc vào chỉ mục công khai bên thứ ba và các cổng trung gian tại thời điểm tra cứu nên có thể bị chặn, thiếu sót, trễ hoặc không phân tích được. Ngay cả trạng thái <code>CÓ THỂ KHỚP</code> (<code>POTENTIAL MATCH</code>) cũng chỉ cho thấy hai thông tin cùng xuất hiện trong một nguồn công khai và vẫn cần bạn mở liên kết để tự xác nhận. Ngược lại: <strong>Việc không tìm thấy kết quả không chứng minh rằng dữ liệu của bạn chưa từng bị lộ</strong> (<em>"absence of results does not prove your data is not exposed"</em>).
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-5">
-          <h2 id="clause-5" class="clause-heading">
-            <span class="clause-num">05</span>
-            <span data-i18n="en">Zero Storage, Zero Logging &amp; Public Proxy Transmission Disclosure</span>
-            <span data-i18n="vi" lang="vi" hidden>Chính sách Không Lưu trữ, Bảo vệ Dữ liệu Bên thứ ba &amp; Minh bạch Proxy</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            <strong>Zero Storage by This Self-Check Tool:</strong> This static self-check application (<code>vibe-code-project/ou-student-id-leak-checker/</code>: <code>index.html</code>, <code>app.js</code>, <code>disclaimer.html</code>, <code>404.html</code>) runs entirely inside your browser on GitHub Pages. This tool operates <strong>no backend database</strong>, collects <strong>no server logs</strong>, runs <strong>no analytics or telemetry</strong>, and stores <strong>nothing</strong> in <code>cookies</code>, <code>localStorage</code>, <code>sessionStorage</code>, or <code>IndexedDB</code> (note: independent sibling coursework apps in separate sub-folders, such as <code>hcmc-ou-a-search/</code>, operate under their own local UI settings such as a non-sensitive theme key). Raw text snippets from public documents are never reproduced (CWE-200 mitigation). Because browsers block direct cross-origin search fetches on static sites, your browser transmits the search query over HTTPS through public read-only gateways (<code>r.jina.ai</code>, <code>api.codetabs.com</code>, <code>api.allorigins.win</code>) governed by their own respective privacy policies.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            <strong>Không lưu trữ bởi công cụ tự kiểm tra này:</strong> Công cụ tự kiểm tra tĩnh này (<code>vibe-code-project/ou-student-id-leak-checker/</code>: <code>index.html</code>, <code>app.js</code>, <code>disclaimer.html</code>, <code>404.html</code>) chạy hoàn toàn trên trình duyệt của bạn (trên GitHub Pages). Công cụ <strong>không</strong> có cơ sở dữ liệu, <strong>không</strong> ghi nhật ký (logs), <strong>không</strong> dùng công cụ theo dõi (analytics/tracking), và <strong>không</strong> lưu dữ liệu bạn nhập hoặc kết quả tìm kiếm vào <code>cookies</code>, <code>localStorage</code> hay <code>sessionStorage</code> (lưu ý: các dự án môn học độc lập nằm trong thư mục con riêng biệt như <code>hcmc-ou-a-search/</code> vận hành độc lập và chỉ lưu cấu hình giao diện không nhạy cảm như <code>ou-theme</code>). Công cụ không bao giờ trích xuất hay hiển thị đoạn văn bản thô chứa thông tin cá nhân của người khác từ tài liệu nguồn (CWE-200). Để vượt qua giới hạn CORS trên trang tĩnh, truy vấn tìm kiếm của trình duyệt được gửi qua kết nối HTTPS tới các cổng proxy/đọc web công cộng chỉ đọc (<code>r.jina.ai</code>, <code>api.codetabs.com</code>, <code>api.allorigins.win</code>).
-          </p>
-        </section>
+              <section class="legal-row" aria-labelledby="clause-5">
+                <h2 id="clause-5" class="clause-heading">
+                  <span class="clause-num">05</span>
+                  <span data-i18n="en">Browser Storage vs. External Recipient &amp; Retention Boundaries</span>
+                  <span data-i18n="vi" lang="vi" hidden>Lưu trữ Trình duyệt và Minh bạch Bên nhận Dữ liệu Bên ngoài</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  <strong>What this app stores (zero):</strong> This static application stores nothing in <code>cookies</code>, <code>localStorage</code>, <code>sessionStorage</code>, or <code>IndexedDB</code>, runs no analytics or telemetry, and discards raw document snippets in browser RAM so third-party student PII is never rendered. <strong>What this app cannot control:</strong> (1) <strong>GitHub Pages</strong> serves the static files and logs visitor IP addresses at the HTTP edge for security; (2) if you explicitly consent to an <strong>Automated Gateway Check</strong>, your browser transmits search URLs containing your Student ID and name over HTTPS to public gateways (<code>r.jina.ai</code>, <code>api.codetabs.com</code>, <code>api.allorigins.win</code>) and search targets (<code>scribd.com</code>, <code>search.yahoo.com</code>) — <strong>HTTPS does not prevent those external providers from logging or caching your query</strong> (e.g., Jina Reader logs request metadata/URLs/IPs and caches URLs for ~5 minutes); (3) if you use <strong>Manual Search Links</strong> instead, no proxy gateway receives your data, and clicking a link sends the query directly to the named provider under that provider's own privacy policy.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  <strong>Ứng dụng lưu trữ gì (không lưu):</strong> Công cụ tĩnh này không lưu gì vào <code>cookies</code>, <code>localStorage</code>, <code>sessionStorage</code> hay <code>IndexedDB</code>, không chạy thống kê/theo dõi, và hủy bỏ ngay đoạn trích thô trong RAM trình duyệt để không làm lộ thông tin sinh viên khác. <strong>Phần ứng dụng không kiểm soát được:</strong> (1) <strong>GitHub Pages</strong> phục vụ tệp tĩnh và có ghi nhận địa chỉ IP truy cập vì mục đích bảo mật; (2) nếu bạn đồng ý chạy <strong>Kiểm tra Tự động</strong>, trình duyệt sẽ gửi URL chứa MSSV và họ tên qua HTTPS tới các cổng công cộng (<code>r.jina.ai</code>, <code>api.codetabs.com</code>, <code>api.allorigins.win</code>) và nguồn tìm kiếm (<code>scribd.com</code>, <code>search.yahoo.com</code>) — <strong>HTTPS chỉ bảo vệ đường truyền, không ngăn các dịch vụ này ghi nhật ký hay lưu cache</strong> (ví dụ: Jina Reader ghi log IP/URL và lưu cache khoảng 5 phút); (3) nếu bạn chọn <strong>Liên kết Tự kiểm tra Thủ công</strong>, không có cổng proxy nào nhận dữ liệu, và truy vấn chỉ được gửi tới đúng nhà cung cấp bạn bấm chọn theo chính sách riêng của họ.
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-6">
-          <h2 id="clause-6" class="clause-heading">
-            <span class="clause-num">06</span>
-            <span data-i18n="en">External Links &amp; Third-Party Sources</span>
-            <span data-i18n="vi" lang="vi" hidden>Liên kết Ngoài và Nguồn Dữ liệu Bên thứ ba</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            Direct HTTPS links presented in the findings point to external third-party websites (such as Scribd, document repositories, or external web hosts) that are not operated or controlled by this tool. The repository owner does not host any exposed documents and bears no responsibility for the content, availability, legality, or privacy practices of any third-party site. To request removal of exposed personal data found on an external platform, you must use that platform's official privacy or DMCA/takedown procedure.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Các liên kết HTTPS xuất hiện trong kết quả dẫn tới các trang web bên thứ ba (như Scribd, các cổng tài liệu hoặc trang web bên ngoài) không thuộc quyền kiểm soát của công cụ này. Chủ sở hữu kho mã nguồn không lưu trữ bất kỳ tài liệu rò rỉ nào và không chịu trách nhiệm về nội dung, tính hợp pháp hoặc chính sách bảo mật của bất kỳ trang web bên thứ ba nào. Nếu phát hiện thông tin của mình bị đăng tải công khai trên nền tảng bên thứ ba, bạn cần liên hệ trực tiếp với bộ phận hỗ trợ gỡ bỏ nội dung (Privacy / Takedown) của nền tảng đó.
-          </p>
-        </section>
+              <section class="legal-row" aria-labelledby="clause-6">
+                <h2 id="clause-6" class="clause-heading">
+                  <span class="clause-num">06</span>
+                  <span data-i18n="en">External Links &amp; Third-Party Takedowns</span>
+                  <span data-i18n="vi" lang="vi" hidden>Liên kết Ngoài và Quy trình Gỡ bỏ Nội dung</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  HTTPS links in findings or manual search results lead to external websites not controlled by this project. This repository does not host any leaked files. To request removal of personal data from an external site, use that platform's official privacy or takedown process.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Các liên kết HTTPS trong kết quả dẫn tới trang web bên thứ ba không thuộc quyền kiểm soát của dự án này. Kho mã nguồn không lưu trữ bất kỳ tài liệu rò rỉ nào. Nếu phát hiện thông tin bị lộ trên nền tảng ngoài, hãy liên hệ trực tiếp bộ phận gỡ bỏ nội dung (Privacy / Takedown) của nền tảng đó.
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-7">
-          <h2 id="clause-7" class="clause-heading">
-            <span class="clause-num">07</span>
-            <span data-i18n="en">Not Legal, Cybersecurity, or Professional Advice</span>
-            <span data-i18n="vi" lang="vi" hidden>Không phải Tư vấn Pháp lý hoặc Tư vấn Chuyên môn</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            Nothing presented by this tool, its verdicts (<code>GENUINE</code> / <code>FALSE POSITIVE</code>), or its accompanying documentation constitutes formal legal advice, digital forensics certification, cybersecurity auditing, or professional compliance guidance.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Không có nội dung nào trên trang web này cấu thành tư vấn pháp lý, kết luận giám định kỹ thuật số hoặc tư vấn an toàn thông tin chuyên nghiệp.
-          </p>
-        </section>
+              <section class="legal-row" aria-labelledby="clause-7">
+                <h2 id="clause-7" class="clause-heading">
+                  <span class="clause-num">07</span>
+                  <span data-i18n="en">Not Legal, Cybersecurity, or Professional Advice</span>
+                  <span data-i18n="vi" lang="vi" hidden>Không phải Tư vấn Pháp lý hoặc Tư vấn Chuyên môn</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  Nothing presented by this tool, its match labels (<code>POTENTIAL MATCH</code> / <code>ID-ONLY MATCH</code> / <code>NAME-ONLY MATCH</code>), or its documentation constitutes legal advice, forensic certification, or professional compliance guidance.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Không có nội dung nào trên trang web này, các nhãn phân loại (<code>CÓ THỂ KHỚP</code> / <code>CHỈ KHỚP MSSV</code> / <code>CHỈ KHỚP HỌ TÊN</code>) hay tài liệu đi kèm cấu thành tư vấn pháp lý hoặc kiểm định bảo mật chuyên nghiệp.
+                </p>
+              </section>
 
-        <section class="legal-row" aria-labelledby="clause-8">
-          <h2 id="clause-8" class="clause-heading">
-            <span class="clause-num">08</span>
-            <span data-i18n="en">Contact &amp; Takedown Route</span>
-            <span data-i18n="vi" lang="vi" hidden>Thông tin Liên hệ &amp; Yêu cầu Hỗ trợ / Gỡ bỏ</span>
-          </h2>
-          <p class="clause-body" data-i18n="en">
-            For questions, security reports, bug disclosures, or takedown/modification requests regarding this open-source tool, please open an issue on the official GitHub repository:
-            <a class="inline-link" href="https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues" target="_blank" rel="noopener noreferrer">https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues</a>.
-          </p>
-          <p class="clause-body" data-i18n="vi" lang="vi" hidden>
-            Nếu bạn có thắc mắc, phản hồi về bảo mật hoặc yêu cầu điều chỉnh/gỡ bỏ liên quan đến mã nguồn công cụ này, vui lòng mở Issue trực tiếp trên kho lưu trữ GitHub chính thức:
-            <a class="inline-link" href="https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues" target="_blank" rel="noopener noreferrer">https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues</a>.
-          </p>
-        </section>
-      </div>
+              <section class="legal-row" aria-labelledby="clause-8">
+                <h2 id="clause-8" class="clause-heading">
+                  <span class="clause-num">08</span>
+                  <span data-i18n="en">Contact &amp; Repository Issues</span>
+                  <span data-i18n="vi" lang="vi" hidden>Thông tin Liên hệ &amp; Báo lỗi Mã nguồn</span>
+                </h2>
+                <p class="clause-body" data-i18n="en">
+                  For questions, security reports, or modification requests regarding this open-source project, please open an issue on GitHub:
+                  <a class="inline-link" href="https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues" target="_blank" rel="noopener noreferrer">https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues</a>.
+                </p>
+                <p class="clause-body" data-i18n="vi" lang="vi" hidden>
+                  Nếu bạn có thắc mắc, báo cáo bảo mật hoặc yêu cầu điều chỉnh liên quan đến mã nguồn công cụ này, vui lòng mở Issue trên GitHub:
+                  <a class="inline-link" href="https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues" target="_blank" rel="noopener noreferrer">https://github.com/JuniorThanhBQ/Course-Projects-From-OU-Students/issues</a>.
+                </p>
+              </section>
+            </div>
 
-      <div class="back-action-row">
-        <a class="btn btn-primary" href="./index.html">
-          <span data-i18n="en">Return to Self-Check Tool</span>
-          <span data-i18n="vi" lang="vi" hidden>Quay lại Công cụ Tự kiểm tra</span>
-        </a>
-      </div>
+            <div class="back-action-row">
+              <a class="btn btn-primary" href="./index.html">
+                <span data-i18n="en">Return to Self-Check Tool</span>
+                <span data-i18n="vi" lang="vi" hidden>Quay lại Công cụ Tự kiểm tra</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -197,18 +254,18 @@
           <span data-i18n="vi" lang="vi" hidden>Dự án học thuật độc lập của sinh viên — Không trực thuộc hay đại diện chính thức cho Trường Đại học Mở TP.HCM (HCMOU).</span>
         </p>
         <p class="footer-secondary">
-          <span data-i18n="en">Provided "AS IS" without warranty. Zero user input or results are stored, logged, or tracked.</span>
-          <span data-i18n="vi" lang="vi" hidden>Cung cấp "NGUYÊN TRẠNG" ("AS IS") không kèm bảo đảm. Không lưu trữ, ghi nhật ký hay theo dõi dữ liệu người dùng.</span>
+          <span data-i18n="en">Provided "AS IS" without warranty. Zero user inputs or results are stored in this browser app.</span>
+          <span data-i18n="vi" lang="vi" hidden>Cung cấp "NGUYÊN TRẠNG" ("AS IS") không kèm bảo đảm. Ứng dụng không lưu trữ dữ liệu hay kết quả trên trình duyệt.</span>
         </p>
       </div>
-      <nav class="footer-nav" aria-label="Footer navigation">
+      <nav class="footer-nav" aria-label="Footer navigation" data-aria-en="Footer navigation" data-aria-vi="Điều hướng chân trang">
         <a class="footer-link" href="./index.html">
           <span data-i18n="en">Self-Check Tool</span>
           <span data-i18n="vi" lang="vi" hidden>Công cụ Tự kiểm tra</span>
         </a>
         <a class="footer-link" href="./disclaimer.html" aria-current="page">
-          <span data-i18n="en">Legal Disclaimer &amp; Privacy</span>
-          <span data-i18n="vi" lang="vi" hidden>Miễn trừ trách nhiệm &amp; Quyền riêng tư</span>
+          <span data-i18n="en">Privacy &amp; Legal Disclaimer</span>
+          <span data-i18n="vi" lang="vi" hidden>Quyền riêng tư &amp; Miễn trừ</span>
         </a>
       </nav>
     </div>
